@@ -1,0 +1,401 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+header{
+    background-color: black;
+    color: white;
+    display: flex;
+    padding: 10px 20px;
+    align-items: center;
+    
+}
+.center-section{
+    flex: 1;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap:  20px;
+}
+.logo{
+    font-size: 36px;
+    font-weight: bold;
+    white-space: nowrap;
+    
+}
+.nav-title{
+    font-size: 40px;
+}
+.navbar{
+    align-self: flex-end;
+}
+.navbar ul{
+    display: flex;
+    gap: 45px; 
+    list-style: none; 
+}
+.navbar ul li a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 19px;
+    padding: 10px 10px;
+}
+.navbar li a:hover{
+    color: red;
+    background-color: greenyellow;
+    border-radius: 25px;
+}
+
+/* 1. Dropdown parent ko position dena taaki list iske thik niche khule */
+.dropdown {
+    position: relative;
+}
+
+/* 2. Dropdown menu ka box (Shuru mein chhupa rahega) */
+.dropdown-menu {
+    display: none !important;              /* Bina hover ke list chhupi rahegi */
+    position: absolute;         /* Page ka layout kharab kiye bina upar tairne (float) ke liye */
+    top: 100%;                  /* Services button ke thik niche khulne ke liye */
+    left: 0;
+    background-color: black;    /* Header se match karta hua black background */
+    min-width: 240px;           /* List ki chaudai taaki Hindi naam ek line mein aa sakein */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #444;
+    z-index: 1000;              /* Marquee aur Table ke upar dikhne ke liye */
+    flex-direction: column;     /* Sabhi services ko upar se niche ek ke baad ek rakhne ke liye */
+    gap: 0 !important;          /* Navbar ke bade gap ko yahan hatane ke liye */
+}
+
+/* 3. Services par mouse le jaane (Hover) par list dikhana */
+.dropdown:hover .dropdown-menu {
+    display: flex !important;              /* Mouse le jaate hi list dikhne lagegi */
+}
+
+/* 4. Dropdown ke andar ke links ka design */
+.dropdown-menu li a {
+    display: block;             /* Poori patti par click ho sake, isliye */
+    padding: 10px 15px;         /* Andar thodi saaf jagah dene ke liye */
+    color: white;
+    font-size: 14px;
+    border-bottom: 1px solid #333; /* Har service ke niche patli line */
+    white-space: nowrap;        /* Text ko do line mein tootne se rokne ke liye */
+}
+
+/* 5. Dropdown ke andar kisi service par mouse le jaane par rang badalna */
+.dropdown-menu li a:hover {
+    background-color: green;    /* Hover karne par hara background */
+    color: white;
+}
+
+footer{
+    background-color: black;
+    color: white;
+    font-weight: bold;
+    margin-top: auto;
+    padding: 10px;
+    line-height: 1.5;
+}
+h4{
+    text-align: center;
+}
+pre h4{
+    text-align: left;
+    margin-left: 75px;
+}
+marquee{
+    color: red;
+    font-size: 18pt;
+    font-weight: bold;
+    margin-top: 18px;
+}
+h2{
+    text-align: center;
+    background-color: black;
+    color: white;
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px 5px;
+}
+table{
+    width: 65%;
+    border: 1px solid black;
+    margin: 30px 45px;
+    border-collapse: collapse;
+    
+}
+th, td{ 
+    border: 1.5px solid black;
+    text-align: center;
+    font-size: 18pt;
+}
+th{
+    background-color: rgb(40, 8, 168);
+    color: white;
+    font-weight: bold;
+    padding: 7px;
+}
+/* 4. Alternate rows (ek chhod kar ek line) par halka rang dene ke liye */
+tr:nth-child(even) {
+    background-color: #b9daf5;  /* Doosri, chauthi line ko halka grey rang dene ke liye taaki padhne mein aasani ho */
+}
+/* 1. Table aur Photo ko side-by-side (ek line mein) laane ke liye */
+.content-box {
+    display: flex;              /* Table ko left aur Photo ko right mein layega */
+    justify-content: space-between;
+    align-items: flex-start;    /* Dono ko upar se ek barabar level par rakhega */
+    gap: 25px;                  /* Table aur Photo ke beech 25px ki doori */
+    padding: 20px 30px;         /* Kinaron se thodi jagah */
+}
+
+/* 2. Table ki chaudai kam karke left mein set karna */
+.content-box table {
+    width: 65%;                 /* Table screen ka 65% hissa lega */
+    margin: 0;                  /* Purana center margin hatane ke liye */
+}
+
+/* 3. Right Side wale Photo box ka design */
+.right-photo {
+    width: 35%;                 /* Bachi hui 35% jagah photo ke liye */
+}
+
+/* 4. Photo ko dabbe ke andar sahi fit karne ke liye */
+.right-photo img {
+    width: 100%;                /* Photo dabbe ki poori chaudai mein fit hogi */
+    height: auto;               /* Photo pichkegi nahi, sahi size mein rahegi */
+    border: 3px solid black;    /* Table se match karta hua border */
+    border-radius: 8px;         /* Konon ko halka gol karne ke liye */
+}
+.logo {
+    display: flex;
+    flex-direction: column;     /* Logo image ko upar aur text ko thik niche rakhega */
+    align-items: center;        /* Image aur text dono ko center mein layega */
+    font-size: 26px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 100px;                /* Logo image ki chaudai */
+    height: auto;               /* Image ki height apne aap sahi rahegi */
+    margin-bottom: 4px;         /* Image aur text ke beech thoda gap */
+}
+a{
+    text-decoration: none;
+}
+
+/* registration forms ka code hai niche */
+
+/* Main Form */
+.reg-container {
+    max-width: 950px;
+    background: white;
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.10);
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-heading h2 {
+    color: #152d70;
+    margin-bottom: 8px;
+}
+
+.form-heading p {
+    color: #777;
+}
+
+/* Section Heading */
+form h3 {
+    background: #152d70;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 5px;
+    font-size: 17px;
+    margin-top: 25px;
+}
+
+/* Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Inputs */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #152d70;
+    box-shadow: 0 0 4px rgba(21,45,112,0.2);
+}
+
+/* Buttons */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-buttons button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submit-btn {
+    background: #152d70;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #0b1d4c;
+}
+
+.reset-btn {
+    background: #e5e5e5;
+    color: #222;
+}
+
+/* Footer */
+footer {
+    background: #080808;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 650px) {
+
+    .reg-container {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .reg-header h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* buttons style */
+.print-btn {
+    background: #198754;
+    color: white;
+}
+
+.pdf-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.print-btn:hover {
+    background: #126b40;
+}
+
+.pdf-btn:hover {
+    background: #b52a37;
+}
+
+/* Print Design */
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .reg-header {
+        background: white;
+        color: black;
+        border-bottom: 2px solid black;
+    }
+
+    .reg-header h1 {
+        color: black;
+    }
+
+    .form-buttons,
+    footer {
+        display: none !important;
+    }
+
+    .reg-container {
+        box-shadow: none;
+        margin: 0;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    input,
+    select,
+    textarea {
+        color: black !important;
+        border: 1px solid #777 !important;
+    }
+
+    form h3 {
+        background: #ddd !important;
+        color: black !important;
+    }
+}
